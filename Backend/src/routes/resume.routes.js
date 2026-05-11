@@ -7,15 +7,26 @@ import {
   updateResume,
   removeResume,
 } from "../controller/resume.controller.js";
-import { isUserAvailable } from "../middleware/auth.js";
+// import { isUserAvailable } from "../middleware/auth.js"; // keep commented for now
 
 const router = Router();
 
+// ✅ TEST ROUTE
 router.get("/", start);
-router.post("/createResume", isUserAvailable, createResume);
-router.get("/getAllResume", isUserAvailable, getALLResume);
-router.get("/getResume", isUserAvailable, getResume);
-router.put("/updateResume", isUserAvailable, updateResume);
-router.delete("/removeResume", isUserAvailable, removeResume);
+
+// ✅ CREATE
+router.post("/createResume", createResume);
+
+// ✅ GET ALL
+router.get("/getAllResume", getALLResume);
+
+// ✅ GET ONE
+router.get("/getResume", getResume);
+
+// ✅ UPDATE
+router.put("/updateResume", updateResume);
+
+// ✅ DELETE
+router.delete("/removeResume", removeResume);
 
 export default router;

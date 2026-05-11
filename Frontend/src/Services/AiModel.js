@@ -23,4 +23,4 @@ export const AIChatSession = model.startChat({
   // safetySettings: Adjust safety settings
   // See https://ai.google.dev/gemini-api/docs/safety-settings
   history: [],
-});
+});  

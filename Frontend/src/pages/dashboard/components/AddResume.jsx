@@ -24,11 +24,9 @@ function AddResume() {
     if (resumetitle === "")
       return console.log("Please add a title to your resume");
     const data = {
-      data: {
-        title: resumetitle,
-        themeColor: "#000000",
-      },
-    };
+  title: resumetitle,
+  themeColor: "#000000",
+};
     console.log(`Creating Resume ${resumetitle}`);
     createNewResume(data)
       .then((res) => {

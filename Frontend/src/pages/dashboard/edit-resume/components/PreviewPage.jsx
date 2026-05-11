@@ -9,23 +9,40 @@ import ProjectPreview from "./preview-components/ProjectPreview";
 
 function PreviewPage() {
   const resumeData = useSelector((state) => state.editResume.resumeData);
+
   useEffect(() => {
-    console.log("PreviewPage rendered ");
+    console.log("PreviewPage rendered ", resumeData);
   }, [resumeData]);
+
   return (
-    <div
-      className={`shadow-lg h-full p-14 border-t-[20px]`}
-      style={{
-        borderColor: resumeData?.themeColor ? resumeData.themeColor : "#000000",
-      }}
-    >
-      <PersonalDeatailPreview resumeInfo={resumeData} />
-      {}
-      <SummeryPreview resumeInfo={resumeData} />
-      {resumeData?.experience && <ExperiencePreview resumeInfo={resumeData} />}
-      {resumeData?.projects && <ProjectPreview resumeInfo={resumeData} />}
-      {resumeData?.education && <EducationalPreview resumeInfo={resumeData} />}
-      {resumeData?.skills && <SkillsPreview resumeInfo={resumeData} />}
+    // ✅ THIS IS THE IMPORTANT WRAPPER
+    <div id="resume-preview">
+      <div
+        className="shadow-lg h-full p-14 border-t-[20px] bg-white"
+        style={{
+          borderColor: resumeData?.themeColor || "#000000",
+        }}
+      >
+        <PersonalDeatailPreview resumeInfo={resumeData} />
+
+        <SummeryPreview resumeInfo={resumeData} />
+
+        {resumeData?.experience?.length > 0 && (
+          <ExperiencePreview resumeInfo={resumeData} />
+        )}
+
+        {resumeData?.projects?.length > 0 && (
+          <ProjectPreview resumeInfo={resumeData} />
+        )}
+
+        {resumeData?.education?.length > 0 && (
+          <EducationalPreview resumeInfo={resumeData} />
+        )}
+
+        {resumeData?.skills?.length > 0 && (
+          <SkillsPreview resumeInfo={resumeData} />
+        )}
+      </div>
     </div>
   );
 }
